@@ -1,8 +1,9 @@
-import { ExternalLink, MapPin, Mic, Play } from 'lucide-react'
+import { ExternalLink, Image, MapPin, Mic, Play } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import Avatar from '../components/Avatar.jsx'
 import { Resource, Seo } from '../components/ui.jsx'
+import { photoSearch } from '../lib/google.js'
 import { useI18n } from '../lib/i18n.jsx'
 import { useFetch } from '../lib/useFetch.js'
 
@@ -61,6 +62,9 @@ export default function ArtistDetail() {
                   <ul className="mt-3 flex flex-wrap justify-center gap-2 sm:justify-start">
                     {artist.styles.map((s) => <li key={s}><Link className="chip inline-block" to={`/artists?style=${s}`}>{t(`style.${s}`)}</Link></li>)}
                   </ul>
+                  <a className="btn-ghost mt-4 inline-flex !py-2 text-sm" href={photoSearch(artist.name)} target="_blank" rel="noreferrer">
+                    <Image size={16} /> {t('artist.photosOf', { name: artist.name })}
+                  </a>
                 </div>
               </div>
             </header>

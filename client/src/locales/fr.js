@@ -158,6 +158,8 @@ export default {
   "artist.born": "Né en {year}",
   "artist.views": "{n} vues",
   "artist.source": "Source",
+  "artist.photos": "Photos",
+  "artist.photosOf": "Photos de {name} sur Google",
   "artist.play": "Lire {title}",
   "artist.autoBio": "{name} figure parmi les artistes du rap marocain de ce site, avec {count} titres mis en ligne entre {from} et {to}. Le plus vu : « {top} ».",
   "artist.viewsNote": "Les nombres de vues sont approximatifs et évoluent.",

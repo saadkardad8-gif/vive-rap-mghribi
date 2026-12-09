@@ -158,6 +158,8 @@ export default {
   "artist.born": "Born {year}",
   "artist.views": "{n} views",
   "artist.source": "Source",
+  "artist.photos": "Photos",
+  "artist.photosOf": "{name} photos on Google",
   "artist.play": "Play {title}",
   "artist.autoBio": "{name} is one of the Moroccan rap artists on this site, with {count} tracks uploaded between {from} and {to}. The most watched is “{top}”.",
   "artist.viewsNote": "View counts are approximate and change over time.",

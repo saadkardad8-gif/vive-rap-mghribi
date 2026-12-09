@@ -1,5 +1,6 @@
-import { CalendarDays, Check, Disc3, Eye, Flame, Hash, Mic, Music, PenLine, Search, Target } from 'lucide-react'
+import { CalendarDays, Check, Disc3, Eye, Flame, Hash, Image, Mic, Music, PenLine, Search, Target } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { photoSearch } from '../lib/google.js'
 import { useI18n } from '../lib/i18n.jsx'
 import Avatar from './Avatar.jsx'
 
@@ -22,13 +23,19 @@ export function GameCard({ game, rank }) {
 export function ArtistCard({ artist }) {
   const { t, compact } = useI18n()
   return (
-    <Link to={`/artists/${artist.slug}`} className="group relative block overflow-hidden rounded-2xl border border-line transition duration-200 hover:border-chalk">
-      <Avatar artist={artist} className="aspect-[4/5] w-full transition duration-500 group-hover:scale-105" />
-      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/85 to-transparent px-4 pb-3 pt-10">
-        <h3 className="text-lg" dir="auto">{artist.name}</h3>
-        <p className="text-xs text-smoke">{artist.city ? <span dir="auto">{artist.city}</span> : t('artist.views', { n: compact(artist.views) })}</p>
-      </div>
-    </Link>
+    <div className="relative">
+      <Link to={`/artists/${artist.slug}`} className="group relative block overflow-hidden rounded-2xl border border-line transition duration-200 hover:border-chalk">
+        <Avatar artist={artist} className="aspect-[4/5] w-full transition duration-500 group-hover:scale-105" />
+        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/85 to-transparent px-4 pb-3 pt-10">
+          <h3 className="text-lg" dir="auto">{artist.name}</h3>
+          <p className="text-xs text-smoke">{artist.city ? <span dir="auto">{artist.city}</span> : t('artist.views', { n: compact(artist.views) })}</p>
+        </div>
+      </Link>
+      <a href={photoSearch(artist.name)} target="_blank" rel="noreferrer" aria-label={t('artist.photosOf', { name: artist.name })} title={t('artist.photosOf', { name: artist.name })}
+        className="absolute top-2 end-2 inline-flex items-center gap-1.5 rounded-full bg-black/70 px-3 py-1.5 text-xs transition hover:bg-atlas">
+        <Image size={14} /> {t('artist.photos')}
+      </a>
+    </div>
   )
 }
 
