@@ -42,7 +42,8 @@ client/src/pages        les écrans (admin/ pour l'administration)
 client/src/components   éléments réutilisés
 client/src/locales      les textes : ary.js, fr.js, en.js
 client/src/static       le « serveur » de la version GitHub Pages
-client/public/rappeurs  les photos des rappeurs et l'image d'accueil
+client/public/rappeurs  les photos des rappeurs (collage.jpg : page Artistes)
+client/public/hero.jpg  la grande image d'accueil (logo.png : le logo)
 server/routes           l'API REST
 server/services         règles et moteur de jeu
 server/db               tables et données de départ

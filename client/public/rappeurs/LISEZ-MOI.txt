@@ -5,5 +5,5 @@ Dépose ici une photo par artiste, nommée comme son adresse sur le site :
 (l'adresse d'un artiste se lit dans la barre du navigateur : /artists/don-bigg)
 
 Formats : .jpg, .png ou .webp. La photo remplace le portrait généré.
-« collage.jpg » est la grande image de la page d'accueil.
+« collage.jpg » est le collage affiché en haut de la page Artistes.
 N'utilise que des photos que tu as le droit de publier.

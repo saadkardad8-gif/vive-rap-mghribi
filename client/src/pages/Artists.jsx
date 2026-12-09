@@ -4,6 +4,7 @@ import { useSearchParams } from 'react-router-dom'
 import { ArtistCard } from '../components/cards.jsx'
 import { Empty, PageHead, Resource, Seo } from '../components/ui.jsx'
 import { useI18n } from '../lib/i18n.jsx'
+import { asset } from '../lib/paths.js'
 import { useFetch } from '../lib/useFetch.js'
 
 export default function Artists() {
@@ -25,7 +26,10 @@ export default function Artists() {
   return (
     <>
       <Seo title={t('artists.title')} description={t('artists.lead')} />
-      <PageHead title={t('artists.title')} lead={t('artists.lead')} />
+      <PageHead title={t('artists.title')} lead={t('artists.lead')}>
+        <img src={asset('/rappeurs/collage.jpg')} alt={t('home.collage')} width="570" height="350" onError={(e) => { e.currentTarget.style.display = 'none' }}
+          className="h-auto w-full max-w-sm rounded-2xl border-4 border-chalk/10" />
+      </PageHead>
       <div className="wrap pt-8">
         <div className="grid gap-3 sm:grid-cols-[2fr_1fr_1fr]">
           <label className="relative block">

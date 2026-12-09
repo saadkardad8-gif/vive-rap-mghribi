@@ -29,7 +29,7 @@ export default function Footer() {
     <footer className="zellige mt-20 border-t border-line">
       <div className="wrap grid gap-10 py-12 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <Logo />
+          <Logo className="h-24" />
           <p className="mt-4 max-w-sm text-smoke">{t('footer.about')}</p>
           {STATIC ? <p className="mt-4 max-w-sm text-sm text-smoke">{t('static.note')}</p> : <Link to="/get-featured" className="link mt-4 inline-block">{t('feature.cta')}</Link>}
         </div>

@@ -42,9 +42,9 @@ export default function Home() {
               <img src={asset('/favicon.svg')} alt="" className="absolute inset-[34%] size-[32%]" />
             </div>
             <motion.img initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.2, duration: 0.6 }}
-              src={asset('/rappeurs/collage.jpg')} alt={t('home.collage')} width="570" height="350" onError={(e) => { e.currentTarget.style.display = 'none' }}
+              src={asset('/hero.jpg')} alt="Vive Rap Mghribi" width="1402" height="1122" onError={(e) => { e.currentTarget.style.display = 'none' }}
               className="relative z-10 h-auto w-full max-w-[570px] rounded-3xl border-4 border-chalk/10 shadow-2xl shadow-black" />
-            <motion.div initial={{ opacity: 0, y: 30, rotate: -2 }} animate={{ opacity: 1, y: 0, rotate: 0 }} transition={{ delay: 0.45, duration: 0.6 }} className="relative z-20 -mt-6 flex w-full justify-center">
+            <motion.div initial={{ opacity: 0, y: 30, rotate: -2 }} animate={{ opacity: 1, y: 0, rotate: 0 }} transition={{ delay: 0.45, duration: 0.6 }} className="relative z-20 mt-5 flex w-full justify-center">
               <Teaser />
             </motion.div>
           </div>

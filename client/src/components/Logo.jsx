@@ -1,10 +1,5 @@
 import { asset } from '../lib/paths.js'
 
-export default function Logo() {
-  return (
-    <span className="flex items-center gap-2.5" dir="ltr">
-      <img src={asset('/favicon.svg')} alt="" width="36" height="36" />
-      <span className="font-display text-lg font-extrabold leading-none">Vive Rap <span className="block text-smoke">Mghribi</span></span>
-    </span>
-  )
+export default function Logo({ className = 'h-12' }) {
+  return <img src={asset('/logo.png')} alt="Vive Rap Mghribi" width="640" height="331" className={`w-auto ${className}`} />
 }
