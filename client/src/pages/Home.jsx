@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { Flame, Play, Shuffle } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
+import Gallery from '../components/Gallery.jsx'
 import { ArtistCard, ChallengeCard, GameCard } from '../components/cards.jsx'
 import LeaderTable from '../components/LeaderTable.jsx'
 import { PostList } from '../components/Posts.jsx'
@@ -60,6 +61,8 @@ export default function Home() {
                 {data.featured.slice(0, 5).map((a, i) => <div key={a.slug} className={i === 4 ? 'hidden lg:block' : ''}><ArtistCard artist={a} /></div>)}
               </div>
             </section>
+
+            <Gallery />
 
             <section>
               <SectionHead title={t('home.popular')}><Link className="link" to="/games">{t('home.allGames')}</Link></SectionHead>

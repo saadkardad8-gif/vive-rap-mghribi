@@ -160,6 +160,8 @@ export default {
   "artist.source": "المصدر",
   "artist.photos": "تصاور",
   "artist.photosOf": "تصاور {name} ف Google",
+  "gallery.title": "الرابورات ف تصاور",
+  "gallery.alt": "تصويرة رابور {n}",
   "artist.play": "شغّل {title}",
   "artist.autoBio": "{name} من الأسماء ديال الراب المغربي فهاد الموقع، ب {count} مورصو خرجو بين {from} و {to}. الأكثر مشاهدة: «{top}».",
   "artist.viewsNote": "عدد المشاهدات تقريبي و كيتبدل.",

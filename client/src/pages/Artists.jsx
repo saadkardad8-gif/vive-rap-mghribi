@@ -2,6 +2,7 @@ import { Search } from 'lucide-react'
 import { useDeferredValue } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { ArtistCard } from '../components/cards.jsx'
+import Gallery from '../components/Gallery.jsx'
 import { Empty, PageHead, Resource, Seo } from '../components/ui.jsx'
 import { useI18n } from '../lib/i18n.jsx'
 import { asset } from '../lib/paths.js'
@@ -80,6 +81,7 @@ export default function Artists() {
             )}
           </Resource>
         </div>
+        <div className="mt-16"><Gallery /></div>
       </div>
     </>
   )
