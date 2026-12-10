@@ -6,6 +6,8 @@ const TINTS = ['#c1272d', '#006233', '#7a1f4b', '#1d4e89', '#8a5a00', '#4b3b8f',
 
 const hash = (text) => [...text].reduce((h, c) => (h * 31 + c.codePointAt(0)) >>> 0, 7)
 
+export const tintOf = (name) => TINTS[hash(name) % TINTS.length]
+
 export default function Avatar({ artist, className = '' }) {
   const shade = useId()
   if (artist.image_url) return <img src={asset(artist.image_url)} alt={artist.name} loading="lazy" className={`object-cover ${className}`} />

@@ -2,6 +2,7 @@
 export const card = (a) => ({
   slug: a.slug, name: a.name, city: a.city, styles: a.styles, image_url: a.image_url, featured: a.featured,
   tracks: a.tracks.length, views: a.tracks.reduce((sum, t) => sum + t.views, 0), cover: a.tracks[0]?.youtube_id ?? null,
+  top: a.tracks[0] ? { title: a.tracks[0].title, year: a.tracks[0].year } : null,
 })
 
 const fold = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()

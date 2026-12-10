@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { Flame, Play, Shuffle } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import Gallery from '../components/Gallery.jsx'
+import Marquee from '../components/Marquee.jsx'
 import { ArtistCard, ChallengeCard, GameCard } from '../components/cards.jsx'
 import LeaderTable from '../components/LeaderTable.jsx'
 import { PostList } from '../components/Posts.jsx'
@@ -38,19 +39,17 @@ export default function Home() {
             {home.data && <motion.p variants={rise} className="mt-6 text-sm text-smoke">{t('home.counts', { artists: number(home.data.counts.artists), tracks: number(home.data.counts.tracks) })}</motion.p>}
           </motion.div>
 
-          <div className="relative flex flex-col items-center">
-            <div aria-hidden="true" className="vinyl spin absolute -top-24 end-[-9rem] size-[26rem] rounded-full sm:end-[-8rem] sm:size-[32rem]">
+          <div className="relative">
+            <div aria-hidden="true" className="vinyl spin absolute -top-16 end-[-9rem] size-[26rem] rounded-full sm:size-[30rem]">
               <img src={asset('/favicon.svg')} alt="" className="absolute inset-[34%] size-[32%]" />
             </div>
-            <motion.img initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.2, duration: 0.6 }}
-              src={asset('/hero.jpg')} alt="Vive Rap Mghribi" width="1402" height="1122" onError={(e) => { e.currentTarget.style.display = 'none' }}
-              className="relative z-10 h-auto w-full max-w-[570px] rounded-3xl border-4 border-chalk/10 shadow-2xl shadow-black" />
-            <motion.div initial={{ opacity: 0, y: 30, rotate: -2 }} animate={{ opacity: 1, y: 0, rotate: 0 }} transition={{ delay: 0.45, duration: 0.6 }} className="relative z-20 mt-5 flex w-full justify-center">
-              <Teaser />
-            </motion.div>
+            <motion.img initial={{ opacity: 0, y: 30, rotate: 3 }} animate={{ opacity: 1, y: 0, rotate: 1.5 }} transition={{ delay: 0.2, duration: 0.7, ease: 'easeOut' }}
+              src={asset('/hero.jpg')} alt="Vive Rap Mghribi" width="1402" height="1122"
+              className="relative z-10 mx-auto h-auto w-full max-w-[600px] rounded-3xl border border-atlas/60 shadow-[0_30px_90px_-20px_rgb(193_39_45/0.65)]" />
           </div>
         </div>
       </section>
+      <Marquee />
 
       <Resource resource={home}>
         {(data) => (
@@ -71,13 +70,16 @@ export default function Home() {
               </div>
             </section>
 
-            <section className="flex flex-wrap items-center justify-between gap-6 rounded-3xl bg-atlas p-7 sm:p-10">
-              <div className="max-w-xl">
-                <h2 className="flex items-center gap-2.5 text-2xl sm:text-3xl"><Flame /> {t('home.dailyTitle')}</h2>
-                <p className="mt-2 text-white/90">{t(STATIC ? 'static.daily' : 'home.dailyText')}</p>
-              </div>
-              <Link to="/daily" className="btn-light !px-7 !py-3">{t('home.dailyGo')}</Link>
-            </section>
+            <div className="grid items-stretch gap-6 lg:grid-cols-2">
+              <div className="flex [&>div]:max-w-none"><Teaser /></div>
+              <section className="zellige flex flex-col items-start justify-center gap-6 rounded-3xl bg-atlas p-7 sm:p-10">
+                <div>
+                  <h2 className="flex items-center gap-2.5 text-2xl sm:text-3xl"><Flame /> {t('home.dailyTitle')}</h2>
+                  <p className="mt-2 text-white/90">{t(STATIC ? 'static.daily' : 'home.dailyText')}</p>
+                </div>
+                <Link to="/daily" className="btn-light !px-7 !py-3">{t('home.dailyGo')}</Link>
+              </section>
+            </div>
 
             {!STATIC && (
               <>

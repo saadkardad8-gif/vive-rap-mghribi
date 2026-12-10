@@ -1,7 +1,7 @@
 import { ExternalLink, Image, MapPin, Mic, Play } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import Avatar from '../components/Avatar.jsx'
+import Avatar, { tintOf } from '../components/Avatar.jsx'
 import { Resource, Seo } from '../components/ui.jsx'
 import { photoSearch } from '../lib/google.js'
 import { useI18n } from '../lib/i18n.jsx'
@@ -32,7 +32,7 @@ function Track({ track, open, onOpen }) {
 
 export default function ArtistDetail() {
   const { slug } = useParams()
-  const { t, field, lang } = useI18n()
+  const { t, field, lang, compact } = useI18n()
   const resource = useFetch(`/artists/${slug}`)
   const [playing, setPlaying] = useState(null)
 
@@ -43,6 +43,11 @@ export default function ArtistDetail() {
         const bio = field(artist, 'bio') || (artist.tracks.length
           ? t('artist.autoBio', { name: artist.name, count: artist.tracks.length, from: Math.min(...years), to: Math.max(...years), top: artist.tracks[0].title })
           : '')
+        const stats = artist.tracks.length ? [
+          [t('artist.tracks'), artist.tracks.length],
+          [t('artist.totalViews'), compact(artist.tracks.reduce((sum, x) => sum + x.views, 0))],
+          [t('artist.since'), Math.min(...years)],
+        ] : []
         const jsonLd = {
           '@context': 'https://schema.org', '@type': 'MusicGroup', name: artist.name, genre: 'Rap', inLanguage: lang,
           ...(artist.city && { foundingLocation: artist.city }), ...(artist.source_url && { sameAs: artist.source_url }),
@@ -50,11 +55,12 @@ export default function ArtistDetail() {
         return (
           <>
             <Seo title={artist.name} description={bio.slice(0, 160)} jsonLd={jsonLd} />
-            <header className="zellige border-b border-line">
-              <div className="wrap flex flex-col items-center gap-6 py-10 text-center sm:flex-row sm:items-end sm:text-start">
-                <Avatar artist={artist} className="size-44 shrink-0 rounded-full border-4 border-chalk/10" />
-                <div>
-                  <h1 className="text-4xl sm:text-6xl" dir="auto">{artist.name}</h1>
+            <header className="cover border-b border-line" style={{ '--tint': tintOf(artist.name) }}>
+              <div className="zellige">
+              <div className="wrap flex flex-col items-center gap-8 py-12 text-center sm:flex-row sm:items-end sm:text-start">
+                <Avatar artist={artist} className="size-48 shrink-0 rounded-full border-4 border-chalk/20 shadow-2xl shadow-black" />
+                <div className="grow">
+                  <h1 className="text-5xl uppercase sm:text-7xl" dir="auto">{artist.name}</h1>
                   <p className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1 text-smoke sm:justify-start">
                     {artist.city && <span className="inline-flex items-center gap-1.5"><MapPin size={16} /> <span dir="auto">{artist.city}</span></span>}
                     {artist.born_year && <span>{t('artist.born', { year: artist.born_year })}</span>}
@@ -66,6 +72,15 @@ export default function ArtistDetail() {
                     <Image size={16} /> {t('artist.photosOf', { name: artist.name })}
                   </a>
                 </div>
+                <dl className="flex gap-6 sm:flex-col sm:gap-3 sm:text-end">
+                  {stats.map(([label, value]) => (
+                    <div key={label}>
+                      <dd className="font-display text-3xl font-extrabold">{value}</dd>
+                      <dt className="text-xs text-chalk/70">{label}</dt>
+                    </div>
+                  ))}
+                </dl>
+              </div>
               </div>
             </header>
             <div className="wrap grid gap-10 pt-10 lg:grid-cols-[1fr_1.7fr]">

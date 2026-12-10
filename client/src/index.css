@@ -64,7 +64,25 @@
 .pop { animation: pop 0.45s ease; }
 @keyframes pop { 40% { transform: scale(1.035); } }
 
+/* Pochettes d'artistes */
+.cover {
+  background:
+    radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--tint) 65%, white 12%), transparent 55%),
+    linear-gradient(160deg, var(--tint), #0b0b0d 82%);
+}
+.disc-label {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72' fill='none' stroke='%23fff' stroke-opacity='.7' stroke-width='1.5'%3E%3Cpath d='M22 22h28v28H22zM36 16.2 55.8 36 36 55.8 16.2 36z'/%3E%3C/svg%3E") center / cover,
+    var(--tint);
+}
+
+/* Bandeau des noms qui défile */
+.marquee { display: flex; width: max-content; animation: marquee 60s linear infinite; }
+.marquee-box:hover .marquee, .marquee-box:focus-within .marquee { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .spin, .shake, .pop { animation: none; }
+  .spin, .shake, .pop, .marquee { animation: none; }
+  .marquee-box { overflow-x: auto; }
 }
